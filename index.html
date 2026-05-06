@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Great+Vibes&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>WantedMoy - Ton Coach Scolaire</title>
+    <!-- Redirection vers la nouvelle adresse -->
+<script>
+    const REDIRECT_URL = null; // Met ton URL ici si besoin
+    if (REDIRECT_URL && window.location.href.indexOf(REDIRECT_URL) === -1) {
+        window.location.replace(REDIRECT_URL);
+    }
+</script>
+</head>
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Chargement de WantedMoy...</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-content" style="display:none;">
+        
+        <!-- PAGE D'ACCUEIL -->
+        <section id="home-page" class="page active">
+            <div class="card fade-in">
+                <div class="manga-header onepiece"></div>
+                
+                <!-- NOUVEAU DESIGN DU NOM WANTEDMOY -->
+                <div class="logo-wanted">
+                    <div class="wanted-stamp">
+                        <span class="wanted-bounty">WANTED</span>
+                        <div class="wanted-skull">
+                            <span class="skull-icon">💀</span>
+                            <span class="crossbones">⚔️</span>
+                        </div>
+                    </div>
+                    <div class="wanted-name">
+                        <span class="name-part">M</span>
+                        <span class="name-part-o">o</span>
+                        <span class="name-part">y</span>
+                    </div>
+                    <div class="wanted-subtitle">LE ROI DES NOTES</div>
+                </div>
+                
+                <p class="description">
+                    Calcule ta moyenne avec précision et deviens le roi des notes ! 👑
+                </p>
+                
+                <div class="home-menu">
+                    <button class="btn-menu" onclick="showSection('calc-page')">📊 Calculer ma moyenne</button>
+                    <button class="btn-menu secondary" onclick="showSection('advice-page')">💡 Conseils & Méthodes</button>
+                </div>
+
+                <div class="footer-contact">
+                    <div class="signature-container">
+                        <div class="made-by">made by</div>
+                        <div class="signature">fxye</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE CALCULATEUR -->
+        <section id="calc-page" class="page" style="display:none;">
+            <div id="step-0" class="card fade-in">
+                <button class="btn-back-fancy" onclick="showSection('home-page')"><span>🏠</span> Accueil</button>
+                <h2 style="text-align:center;">Tu es au...</h2>
+                <div class="grid-options">
+                    <button class="btn-opt" onclick="goToLevel('College')">🏫 Collège</button>
+                    <button class="btn-opt" onclick="goToLevel('Lycee')">🏫 Lycée</button>
+                </div>
+            </div>
+
+            <div id="step-1" class="card fade-in" style="display:none;">
+                <button class="btn-back-fancy" onclick="showStep('step-0')"><span>←</span> Retour</button>
+                <h2 style="text-align:center;">En quelle classe ?</h2>
+                <div id="class-list" class="grid-options"></div>
+            </div>
+
+            <div id="step-2" class="card fade-in" style="display:none;">
+                <button class="btn-back-fancy" onclick="showStep('step-1')"><span>←</span> Retour</button>
+                <h2 style="text-align:center;">Quelle série ?</h2>
+                <div id="serie-list" class="grid-options"></div>
+            </div>
+
+            <div id="step-3" class="card fade-in" style="display:none;">
+                <button class="btn-back-fancy" onclick="handleBackFromStep3()"><span>←</span> Retour</button>
+                
+                <div class="info-note-coeff">
+                    <div class="info-icon">✏️</div>
+                    <div class="info-text">
+                        <strong>⚡ Les coefficients sont modifiables !</strong><br>
+                        Clique sur le chiffre à côté de <strong>"Coeff"</strong> pour les ajuster.
+                    </div>
+                </div>
+                
+                <h2 id="calc-title" style="text-align:center;">Mes Notes</h2>
+                
+                <div class="action-buttons">
+                    <button class="btn-save" onclick="sauvegarderNotes()">💾 Sauvegarder</button>
+                    <button class="btn-load" onclick="chargerNotes()">📂 Charger</button>
+                    <button class="btn-reset" onclick="reinitialiserNotes()">🔄 Réinitialiser</button>
+                </div>
+                
+                <div id="matieres-container"></div>
+                <button class="btn-add-matiere" onclick="ajouterMatiere()">+ Ajouter une matière</button>
+                
+                <div class="result-sticky">
+                    <button class="btn-calc-main" onclick="calculerMoyenne()">Calculer ma moyenne</button>
+                    <div id="final-res" class="final-score">-- / 20</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE CONSEILS -->
+        <section id="advice-page" class="page" style="display:none;">
+            <div class="card fade-in manga-advice-bg">
+                <div class="advice-content">
+                    <button class="btn-back-fancy" onclick="showSection('home-page')"><span>🏠</span> Accueil</button>
+                    <h2 style="color:var(--primary);">🚀 Conseils de Réussite</h2>
+                    <div class="advice-block"><strong>Séries S / Collège :</strong> Pratiquez les exercices régulièrement.</div>
+                    <div class="advice-block"><strong>Séries L :</strong> Développez votre éloquence.</div>
+                    <button class="btn-plus" onclick="showSection('advice-expert')">✨ Plus de secrets</button>
+                    
+                    <div class="feedback-note">
+                        <p>💭 <strong>Des idées pour améliorer le site ?</strong></p>
+                        <p>DM sur insta :</p>
+                        <a href="https://instagram.com/fxye29" target="_blank" class="instagram-link">📱 @fxye29</a>
+                    </div>
+                    
+                    <div class="footer-contact">
+                        <div class="signature-container">
+                            <div class="made-by">made by</div>
+                            <div class="signature">fxye</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE CONSEILS YONKO -->
+        <section id="advice-expert" class="page" style="display:none;">
+            <div class="manga-panel-full">
+                <div class="glass-content fade-in">
+                    <button class="btn-back-fancy" onclick="showSection('advice-page')"><span>←</span> Retour</button>
+                    <h2 class="manga-style-title">✨ Conseils de Yonko</h2>
+                    <div class="expert-tips">
+                        <div class="tip-card"><h4>🧠 Mémoire</h4><p>Utilise des schémas visuels.</p></div>
+                        <div class="tip-card"><h4>📱 Focus</h4><p>Loin des réseaux, près du but.</p></div>
+                        <div class="tip-card"><h4>⚡ Motivation</h4><p>Fixez-vous des objectifs quotidiens.</p></div>
+                        <div class="tip-card"><h4>📚 Organisation</h4><p>Un planning = un esprit clair.</p></div>
+                    </div>
+                    
+                    <div class="feedback-note" style="margin-top: 30px; background: rgba(255,255,255,0.95); border-radius: 20px;">
+                        <p style="color:#764ba2;">💭 <strong>Des idées pour améliorer le site ?</strong></p>
+                        <a href="https://instagram.com/fxye29" target="_blank" class="instagram-link" style="background:#764ba2; color:white;">📱 DM @fxye29</a>
+                    </div>
+                    
+                    <div class="footer-contact">
+                        <div class="signature-container">
+                            <div class="made-by" style="color:#aaa;">made by</div>
+                            <div class="signature" style="color:white;">fxye</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

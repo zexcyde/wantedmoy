@@ -1,0 +1,836 @@
+/* 1. CONFIGURATION GÉNÉRALE & POLICES */
+:root {
+    --primary: #1e88e5;
+    --accent: #ff4757;
+    --dark: #2f3542;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+}
+
+* { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: var(--bg); 
+    margin: 0; 
+    padding: 0; 
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.app-container { 
+    max-width: 500px; 
+    margin: auto; 
+    padding: 15px; 
+    min-height: 100vh;
+}
+
+/* 2. ÉLÉMENTS DE LA PAGE D'ACCUEIL */
+.card { 
+    background: var(--white); 
+    border-radius: 25px; 
+    padding: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+    margin-bottom: 20px; 
+}
+
+/* ============================================
+   NOUVEAU DESIGN WANTEDMOY STYLE AVATAR
+   ============================================ */
+.logo-wanted {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.wanted-stamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.wanted-bounty {
+    background: #000;
+    color: #ffcc00;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 15px rgba(255,204,0,0.3);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.wanted-skull {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,0,0,0.8);
+    padding: 5px 12px;
+    border-radius: 40px;
+    border: 1px solid #ffcc00;
+}
+
+.skull-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 5px #ffcc00);
+}
+
+.crossbones {
+    font-size: 1.2rem;
+    color: #ffcc00;
+}
+
+.wanted-name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 10px 0 5px;
+    letter-spacing: 5px;
+}
+
+.name-part {
+    color: #ffcc00;
+    text-shadow: 
+        3px 3px 0 #000,
+        5px 5px 0 rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffcc00, #ff8c00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    position: relative;
+}
+
+.name-part-o {
+    font-size: 4rem;
+    color: #ff4757;
+    text-shadow: 
+        3px 3px 0 #000,
+        5px 5px 0 rgba(0,0,0,0.3);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.name-part-o::before {
+    content: "💀";
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+    animation: floatSkull 2s ease-in-out infinite;
+}
+
+@keyframes floatSkull {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.wanted-subtitle {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #666;
+    background: #eee;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 30px;
+    margin-top: 5px;
+}
+
+.main-title { 
+    color: var(--primary); 
+    font-size: 2.2rem; 
+    text-align: center; 
+    margin-bottom: 10px; 
+    font-weight: 600;
+}
+
+.description { 
+    text-align: center; 
+    font-size: 0.95rem; 
+    color: #57606f; 
+    line-height: 1.6; 
+    margin-bottom: 25px; 
+}
+
+.home-menu { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.btn-menu { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 18px; 
+    border-radius: 15px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+.btn-menu.secondary { 
+    background: #2f3542; 
+}
+
+.btn-menu:active { 
+    transform: scale(0.98); 
+}
+
+/* 3. DESIGN DES BOUTONS DE SÉLECTION */
+.grid-options { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin: 20px 0; 
+}
+
+.btn-opt { 
+    background: white;
+    border: 2px solid #e0e6ed;
+    padding: 25px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.btn-opt:hover, .btn-opt:active {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(30, 136, 229, 0.15);
+}
+
+/* 4. CALCULATEUR : MATIÈRES & INPUTS */
+.matiere-item { 
+    background: #fdfdfd; 
+    border: 1px solid #eee; 
+    padding: 15px; 
+    border-radius: 18px; 
+    margin-bottom: 15px; 
+    border-left: 5px solid var(--primary);
+}
+
+.matiere-head { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 12px; 
+}
+
+.matiere-head input[type="text"] { 
+    border: none; 
+    font-weight: 600; 
+    width: 65%; 
+    background: none; 
+    font-size: 0.95rem;
+}
+
+.coeff-edit { 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    font-size: 0.8rem; 
+    color: #747d8c; 
+}
+
+.coeff-edit input { 
+    width: 35px; 
+    border: 1px solid #ced4da; 
+    border-radius: 5px; 
+    text-align: center; 
+}
+
+.inputs-row { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 8px; 
+    align-items: center;
+}
+
+.inputs-row input { 
+    width: 100%; 
+    padding: 10px; 
+    border-radius: 8px; 
+    border: 1px solid #dcdde1; 
+    text-align: center; 
+    font-size: 0.9rem;
+}
+
+.btn-delete { 
+    background: none; 
+    border: none; 
+    color: var(--accent); 
+    cursor: pointer; 
+    font-size: 1.1rem; 
+}
+
+.btn-add-matiere { 
+    background: none; 
+    border: 2px dashed var(--primary); 
+    color: var(--primary); 
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 15px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    margin: 10px 0 20px 0; 
+}
+
+/* 5. BOUTONS DE NAVIGATION & CALCUL */
+.btn-back-fancy {
+    background: #2f3542; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px;
+    border-radius: 50px; 
+    font-weight: bold; 
+    cursor: pointer;
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+
+.btn-back-fancy span { 
+    background: var(--primary); 
+    border-radius: 50%; 
+    width: 24px; 
+    height: 24px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 12px; 
+}
+
+.btn-calc-main { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    padding: 18px; 
+    border-radius: 15px; 
+    font-weight: bold; 
+    font-size: 1.1rem;
+}
+
+.final-score { 
+    font-size: 2rem; 
+    font-weight: bold; 
+    text-align: center; 
+    margin-top: 15px; 
+}
+
+/* 6. SECTION CONSEILS & MÉTHODES */
+.advice-block { 
+    background: #e1f5fe; 
+    padding: 15px; 
+    border-radius: 15px; 
+    margin-bottom: 15px; 
+    border-left: 5px solid var(--primary); 
+    font-size: 0.9rem;
+}
+
+.method-box { 
+    background: #f1f2f6; 
+    padding: 15px; 
+    border-radius: 15px; 
+    margin-top: 20px;
+}
+
+.method-box h3 { margin-top: 0; font-size: 1.1rem; color: var(--primary); }
+
+.btn-plus {
+    background: linear-gradient(45deg, #FF512F, #DD2476);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 50px;
+    font-weight: bold;
+    margin: 20px 0;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(221, 36, 118, 0.3);
+}
+
+/* 7. PAGE CONSEILS EXPERTS (ONE PIECE) */
+.manga-panel-full {
+    min-height: 100vh;
+    background-image: url('https://wallpapercave.com/wp/wp11867879.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.manga-panel-full::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.7) 100%);
+    z-index: 0;
+}
+
+.manga-panel-full .glass-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 25px;
+    width: 100%;
+    border: 2px solid rgba(255, 204, 0, 0.4);
+}
+
+.manga-style-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 2px;
+    color: #ffcc00;
+    margin-bottom: 25px;
+}
+
+.tip-card {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ffcc00;
+}
+
+.tip-card h4 { margin: 0; color: #ffcc00; margin-bottom: 5px; }
+.tip-card p { margin: 0; color: white; }
+
+/* 8. SIGNATURE fxye */
+.signature-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.made-by {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #95a5a6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: -10px;
+    font-weight: 300;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-top: 15px;
+    margin-bottom: 0;
+    opacity: 0.95;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.signature:hover {
+    transform: scale(1.05);
+    color: var(--accent);
+}
+
+.manga-header.onepiece { 
+    height: 160px; 
+    border-radius: 20px; 
+    background-image: url('https://images8.alphacoders.com/132/1326462.jpeg'); 
+    background-size: cover; 
+    background-position: center; 
+    margin-bottom: 20px; 
+}
+
+/* 9. NOTE UTILISATEUR : COEFFICIENTS MODIFIABLES */
+.info-note-coeff {
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFE9B5 100%);
+    border-left: 5px solid #F39C12;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 10px 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.15);
+    animation: slideDownFade 0.5s ease-out;
+}
+
+.info-icon {
+    background: #F39C12;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.info-text {
+    font-size: 0.85rem;
+    color: #7D5D1A;
+    line-height: 1.4;
+}
+
+.info-text strong {
+    color: #E67E22;
+    font-size: 0.9rem;
+}
+
+@keyframes slideDownFade {
+    0% { opacity: 0; transform: translateY(-15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 10. BOUTONS D'ACTION (SAVE/LOAD/RESET) */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.btn-save, .btn-load, .btn-reset {
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-save:hover, .btn-load:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-reset {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-reset:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* 11. GESTION DES DEVOIRS */
+.devoir-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.devoir-group label {
+    font-size: 0.7rem;
+    color: #747d8c;
+    margin-bottom: 2px;
+}
+
+.devoir-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 5px;
+}
+
+.btn-add-devoir, .btn-remove-devoir {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-add-devoir {
+    background: #2ecc71;
+    color: white;
+}
+
+.btn-add-devoir:hover {
+    background: #27ae60;
+    transform: scale(1.1);
+}
+
+.btn-remove-devoir {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-remove-devoir:hover {
+    background: #ff6b81;
+    transform: scale(1.1);
+}
+
+/* 12. NOTIFICATION DE SAUVEGARDE */
+.save-success {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2ecc71;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4);
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* 13. PAGE CONSEILS AVEC FOND ONE PIECE */
+.manga-advice-bg {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('https://images8.alphacoders.com/132/1326462.jpeg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.advice-content {
+    position: relative;
+    z-index: 2;
+}
+
+.feedback-note {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.feedback-note p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+.feedback-note p:first-child {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.instagram-link {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 10px;
+    border: 2px solid white;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    backdrop-filter: blur(5px);
+}
+
+.instagram-link:hover {
+    background: white;
+    color: #764ba2;
+    transform: translateY(-3px);
+}
+
+/* 14. CHARGEMENT & ANIMATIONS */
+#loader { 
+    position: fixed; 
+    inset: 0; 
+    background: white; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 2000; 
+}
+
+.spinner { 
+    width: 45px; 
+    height: 45px; 
+    border: 5px solid #f1f2f6; 
+    border-top: 5px solid var(--primary); 
+    border-radius: 50%; 
+    animation: spin 1s linear infinite; 
+    margin-bottom: 15px;
+}
+
+.progress-bar-container {
+    width: 200px;
+    height: 4px;
+    background: #f1f2f6;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* 15. CONTACT INFO (CACHÉ) */
+.contact-info {
+    display: none;
+}
+
+/* 16. RESPONSIVE */
+@media (max-width: 450px) {
+    .wanted-bounty {
+        font-size: 1.2rem;
+        padding: 3px 10px;
+    }
+    .skull-icon {
+        font-size: 1.3rem;
+    }
+    .crossbones {
+        font-size: 0.8rem;
+    }
+    .wanted-name {
+        font-size: 2.2rem;
+    }
+    .name-part-o {
+        font-size: 2.5rem;
+    }
+    .name-part-o::before {
+        top: -35px;
+        font-size: 1.8rem;
+    }
+    .wanted-subtitle {
+        font-size: 0.7rem;
+    }
+    .info-note-coeff {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    .info-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+    }
+    .info-text {
+        font-size: 0.75rem;
+    }
+    .manga-style-title {
+        font-size: 1.5rem;
+    }
+}/* ============================================
+   ANIMATION DES BULLES D'EAU SUR LES BOUTONS
+   ============================================ */
+
+.bubble-water {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9999;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, rgba(135, 206, 235, 0.9), rgba(0, 191, 255, 0.6));
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(135, 206, 235, 0.8);
+    animation: bubbleRise 0.8s ease-out forwards;
+}
+
+@keyframes bubbleRise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.5);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(-20px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(1.5);
+    }
+}
+
+/* Effet de clic sur les boutons */
+.btn-click-effect {
+    transform: scale(0.96);
+    transition: transform 0.05s ease;
+}
+
+/* TÊTE DE MORT REDIMENSIONNÉE */
+.name-part-o::before {
+    content: "💀";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+    animation: floatSkull 2s ease-in-out infinite;
+}
+
+@keyframes floatSkull {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@media (max-width: 450px) {
+    .name-part-o::before {
+        top: -28px;
+        font-size: 1.3rem;
+    }
+}
